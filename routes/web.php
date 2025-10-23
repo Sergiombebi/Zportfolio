@@ -1,9 +1,12 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\PortfolioController;
 
-Route::get('/', [PortfolioController::class, 'index'])->name('home');
-Route::get('/about', [PortfolioController::class, 'about'])->name('about');
-Route::get('/projects', [PortfolioController::class, 'projects'])->name('projects');
-Route::get('/contact', [PortfolioController::class, 'contact'])->name('contact');
+Route::get('/', function () {
+    return view('home');
+});
+
+Route::view('/about', 'about')->name('about');
+Route::view('/projects', 'projects.index')->name('projects');
+Route::view('/blog', 'blog.index')->name('blog');
+Route::view('/contact', 'contact')->name('contact');
